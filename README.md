@@ -1,5 +1,3 @@
-# pi-projeto-api
-
 # OC Creator API
 
 ## Sobre o projeto
