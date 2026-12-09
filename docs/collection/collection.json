@@ -1,0 +1,1441 @@
+{
+  "info": {
+    "name": "oc_creator API",
+    "description": "Pasta 1: fluxo normal (rode em ordem). Pasta 2: todos os erros que a API devolve. Para testar o erro 500, pare o MySQL e faça qualquer requisição.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Fluxo normal (rode em ordem)",
+      "item": [
+        {
+          "name": "Cadastro",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"login_teste\", \"user_\" + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"id_user\", pm.response.json().id_user);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cadastro",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cadastro"
+              ]
+            },
+            "description": "Cria um login novo a cada execução e guarda o id_user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login_teste}}\",\n  \"senha\": \"{{senha_teste}}\",\n  \"nick\": \"Ana\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login_teste}}\",\n  \"senha\": \"{{senha_teste}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ver perfil",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/perfil?id_user={{id_user}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil"
+              ],
+              "query": [
+                {
+                  "key": "id_user",
+                  "value": "{{id_user}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar foto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/perfil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_user\": \"{{id_user}}\",\n  \"foto\": \"https://exemplo.com/foto.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Criar personagem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"id_personagem\", pm.response.json().id_personagem);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/personagens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_user\": \"{{id_user}}\",\n  \"nome\": \"Kael\",\n  \"lore\": \"Mago exilado de Eldoria\",\n  \"idade\": 20,\n  \"aparencia\": \"Cabelo prateado, olhos dourados\",\n  \"poder\": \"Controle do fogo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar meus personagens",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/personagens?id_user={{id_user}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens"
+              ],
+              "query": [
+                {
+                  "key": "id_user",
+                  "value": "{{id_user}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Postar personagem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"id_post\", pm.response.json().id_post);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_personagem\": \"{{id_personagem}}\",\n  \"descricao\": \"Meu primeiro OC!\",\n  \"keywords\": \"mago\",\n  \"tags\": \"fantasia\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Feed da comunidade",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Feed com busca",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/posts?busca=mago",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "busca",
+                  "value": "mago"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Destacar no perfil",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/perfil/destaque",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil",
+                "destaque"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_user\": \"{{id_user}}\",\n  \"id_post\": \"{{id_post}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ver perfil com destaque",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/perfil?id_user={{id_user}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil"
+              ],
+              "query": [
+                {
+                  "key": "id_user",
+                  "value": "{{id_user}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar personagem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/personagens/delete?id={{id_personagem}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens",
+                "delete"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{id_personagem}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Erros",
+      "item": [
+        {
+          "name": "400 - Cadastro sem campos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"login, senha e nick são obrigatórios\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cadastro",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cadastro"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"so_o_login\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - Cadastro com JSON inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"JSON inválido\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cadastro",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cadastro"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{login: \"ana\", senha:",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - Login sem campos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"login e senha são obrigatórios\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - Ver perfil sem id_user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"id_user é obrigatório\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/perfil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil"
+              ]
+            }
+          }
+        },
+        {
+          "name": "400 - Atualizar foto sem foto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"id_user e foto são obrigatórios\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/perfil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_user\": \"{{id_user}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - Destacar sem id_post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"id_user e id_post são obrigatórios\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/perfil/destaque",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil",
+                "destaque"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_user\": \"{{id_user}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - Listar personagens sem id_user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"id_user é obrigatório\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/personagens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens"
+              ]
+            }
+          }
+        },
+        {
+          "name": "400 - Criar personagem sem nome",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"id_user e nome são obrigatórios\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/personagens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_user\": \"{{id_user}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - Deletar personagem sem id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"id é obrigatório\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/personagens/delete",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens",
+                "delete"
+              ]
+            }
+          }
+        },
+        {
+          "name": "400 - Postar sem id_personagem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"id_personagem é obrigatório\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"faltou o personagem\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - Criar personagem com id_user que não existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"o id informado não existe\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/personagens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_user\": 999999,\n  \"nome\": \"Fantasma\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - Postar personagem que não existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"o id informado não existe\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_personagem\": 999999,\n  \"descricao\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - Destacar post que não existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"o id informado não existe\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/perfil/destaque",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil",
+                "destaque"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_user\": \"{{id_user}}\",\n  \"id_post\": 999999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "401 - Login com senha errada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"login ou senha incorretos\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login_teste}}\",\n  \"senha\": \"senha_errada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "401 - Login com usuário que não existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"login ou senha incorretos\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"ninguem_aqui\",\n  \"senha\": \"123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "404 - Rota que não existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"rota não encontrada\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/rota-inexistente",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rota-inexistente"
+              ]
+            }
+          }
+        },
+        {
+          "name": "404 - Perfil que não existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"perfil não encontrado\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/perfil?id_user=999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil"
+              ],
+              "query": [
+                {
+                  "key": "id_user",
+                  "value": "999999"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "404 - Deletar personagem que não existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"personagem não encontrado\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/personagens/delete?id=999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens",
+                "delete"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "999999"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "405 - GET em /cadastro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 405\", () => pm.response.to.have.status(405));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"método não permitido\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cadastro",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cadastro"
+              ]
+            }
+          }
+        },
+        {
+          "name": "405 - GET em /login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 405\", () => pm.response.to.have.status(405));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"método não permitido\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "405 - DELETE em /perfil",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 405\", () => pm.response.to.have.status(405));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"método não permitido\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/perfil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil"
+              ]
+            }
+          }
+        },
+        {
+          "name": "405 - GET em /perfil/destaque",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 405\", () => pm.response.to.have.status(405));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"método não permitido\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/perfil/destaque",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfil",
+                "destaque"
+              ]
+            }
+          }
+        },
+        {
+          "name": "405 - PUT em /personagens",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 405\", () => pm.response.to.have.status(405));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"método não permitido\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/personagens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "405 - GET em /personagens/delete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 405\", () => pm.response.to.have.status(405));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"método não permitido\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/personagens/delete",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personagens",
+                "delete"
+              ]
+            }
+          }
+        },
+        {
+          "name": "405 - DELETE em /posts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 405\", () => pm.response.to.have.status(405));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"método não permitido\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "409 - Cadastro com login repetido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"mensagem de erro correta\", () => pm.expect(pm.response.json().erro).to.eql(\"esse registro já existe\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cadastro",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cadastro"
+              ]
+            },
+            "description": "Usa o login criado no 'Cadastro' do fluxo normal, então rode a pasta 1 antes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login_teste}}\",\n  \"senha\": \"123\",\n  \"nick\": \"Repetido\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "login_teste",
+      "value": "user_teste"
+    },
+    {
+      "key": "senha_teste",
+      "value": "123"
+    },
+    {
+      "key": "id_user",
+      "value": ""
+    },
+    {
+      "key": "id_personagem",
+      "value": ""
+    },
+    {
+      "key": "id_post",
+      "value": ""
+    }
+  ]
+}
